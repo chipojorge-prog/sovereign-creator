@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title data-gumroad-field="name">The Sovereign Creator</title>
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --black:   #0d0d0d;
+    --black2:  #141414;
+    --black3:  #1c1a17;
+    --gold:    #c9a84c;
+    --gold2:   #e8c96a;
+    --gold3:   #8a6d1f;
+    --white:   #f5f0e8;
+    --muted:   #9e9080;
+    --border:  rgba(201,168,76,0.22);
+    --radius:  2px;
+  }
+
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── ORNAMENT SVG ── */
+  .ornament {
+    display: block;
+    margin: 0 auto;
+    width: 120px;
+    opacity: .85;
+  }
+  .rule {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 3rem 1.5rem 4rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* Greek meander top bar */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, transparent, var(--gold3), var(--gold), var(--gold3), transparent);
+  }
+
+  .hero-ornament { margin-bottom: 1.4rem; }
+
+  .hero-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: normal;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: .5rem;
+  }
+  .hero-title span { color: var(--gold); }
+
+  .hero-subtitle {
+    font-size: clamp(.9rem, 2.2vw, 1.1rem);
+    color: var(--muted);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Stat pill */
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    border: 1px solid var(--gold);
+    padding: .7rem 1.5rem;
+    margin-bottom: 2.5rem;
+    background: rgba(201,168,76,.06);
+  }
+  .stat-number {
+    font-size: 1.6rem;
+    color: var(--gold2);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+  }
+  .stat-label {
+    font-size: .78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    text-align: left;
+    line-height: 1.3;
+  }
+
+  /* Bust image placeholder — CSS-only silhouette */
+  .bust-wrap {
+    position: relative;
+    width: min(320px, 80vw);
+    margin: 0 auto 2.5rem;
+  }
+  .bust-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(201,168,76,.10) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .bust-img {
+    width: 100%;
+    display: block;
+    filter: sepia(.15) contrast(1.05);
+    position: relative;
+    z-index: 1;
+  }
+  /* Fallback when no image — shows greek column aesthetic */
+  .bust-fallback {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .column-icon {
+    font-size: 4rem;
+    color: var(--gold3);
+    opacity: .4;
+    letter-spacing: .5em;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: block;
+    width: 100%;
+    padding: 1rem 2rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: inherit;
+    font-size: .85rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    border-radius: var(--radius);
+    transition: background .2s, transform .15s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: block;
+    width: 100%;
+    padding: .85rem 2rem;
+    background: transparent;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: .82rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid var(--gold3);
+    border-radius: var(--radius);
+    transition: border-color .2s, color .2s;
+    text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold2); }
+
+  .price-note {
+    font-size: .75rem;
+    color: var(--muted);
+    letter-spacing: .05em;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 1.5rem; max-width: 720px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: .7rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold3);
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  h2.section-title {
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: normal;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    line-height: 1.15;
+  }
+  h2.section-title span { color: var(--gold); }
+
+  p.body-text {
+    color: #b8ae9e;
+    font-size: .97rem;
+    margin-bottom: 1.1rem;
+    line-height: 1.75;
+  }
+
+  /* ── PROOF BLOCK ── */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+  .proof-cell {
+    background: var(--black2);
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  .proof-number {
+    display: block;
+    font-size: 1.9rem;
+    color: var(--gold);
+    letter-spacing: .02em;
+    margin-bottom: .3rem;
+  }
+  .proof-label {
+    font-size: .7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+  }
+
+  /* ── WHAT IS IT ── */
+  .product-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+  @media(min-width:600px) {
+    .product-cards { grid-template-columns: 1fr 1fr; }
+  }
+  .product-card {
+    background: var(--black3);
+    padding: 2rem 1.5rem;
+  }
+  .product-card-label {
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold3);
+    margin-bottom: .6rem;
+    display: block;
+  }
+  .product-card-title {
+    font-size: 1.05rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: .8rem;
+  }
+  .product-card p {
+    font-size: .88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── PILLARS ── */
+  .pillar-list { list-style: none; margin: 2rem 0; }
+  .pillar-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pillar-item:first-child { border-top: 1px solid var(--border); }
+  .pillar-num {
+    flex-shrink: 0;
+    font-size: .75rem;
+    color: var(--gold3);
+    letter-spacing: .1em;
+    padding-top: .15rem;
+    min-width: 2rem;
+  }
+  .pillar-content strong {
+    display: block;
+    font-size: .92rem;
+    color: var(--white);
+    margin-bottom: .3rem;
+    letter-spacing: .03em;
+  }
+  .pillar-content span {
+    font-size: .85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── FOR WHO ── */
+  .for-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+  .for-cell {
+    background: var(--black3);
+    padding: 1.5rem 1.2rem;
+  }
+  .for-cell-label {
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold3);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .for-cell ul { list-style: none; }
+  .for-cell li {
+    font-size: .85rem;
+    color: var(--muted);
+    padding: .35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    line-height: 1.5;
+  }
+  .for-cell li:last-child { border-bottom: none; }
+  .for-cell li::before {
+    content: '—';
+    color: var(--gold3);
+    margin-right: .5rem;
+    font-size: .75rem;
+  }
+
+  /* ── PROMISE BLOCK ── */
+  .promise-block {
+    border-left: 2px solid var(--gold);
+    padding: 1.5rem 1.5rem;
+    background: rgba(201,168,76,.04);
+    margin: 2.5rem 0;
+  }
+  .promise-block p {
+    font-size: 1.05rem;
+    color: var(--white);
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 5rem 1.5rem 6rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+  .cta-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, transparent, var(--gold3), var(--gold), var(--gold3), transparent);
+  }
+  .cta-price {
+    font-size: 3rem;
+    color: var(--gold);
+    letter-spacing: .04em;
+    margin: 1.5rem 0 .4rem;
+  }
+  .cta-price-label {
+    font-size: .75rem;
+    color: var(--muted);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .cta-inner {
+    max-width: 380px;
+    margin: 0 auto;
+  }
+  .cta-includes {
+    margin: 2rem 0 2.5rem;
+    list-style: none;
+  }
+  .cta-includes li {
+    font-size: .85rem;
+    color: #9e9080;
+    padding: .4rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+  }
+  .cta-includes li::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 1px;
+    background: var(--gold3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  footer p {
+    font-size: .72rem;
+    color: var(--muted);
+    letter-spacing: .08em;
+  }
+
+  /* ── MEANDER DIVIDER ── */
+  .meander {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 3.5rem 0;
+    color: var(--gold3);
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .meander::before, .meander::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<div class="hero">
+  <!-- Ornament SVG -->
+  <div class="hero-ornament">
+    <svg class="ornament" viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 20 Q20 5 30 20 Q40 35 50 20 Q60 5 70 20 Q80 35 90 20" stroke="#8a6d1f" stroke-width="1" fill="none"/>
+      <circle cx="100" cy="20" r="4" fill="#8a6d1f"/>
+      <path d="M110 20 Q120 5 130 20 Q140 35 150 20 Q160 5 170 20 Q180 35 190 20" stroke="#8a6d1f" stroke-width="1" fill="none"/>
+      <line x1="0" y1="20" x2="93" y2="20" stroke="#c9a84c" stroke-width=".5" opacity=".4"/>
+      <line x1="107" y1="20" x2="200" y2="20" stroke="#c9a84c" stroke-width=".5" opacity=".4"/>
+    </svg>
+  </div>
+
+  <p class="hero-eyebrow">Hijos de Aquiles · PetitPrince · 2026</p>
+
+  <h1 class="hero-title">
+    The <span>Sovereign</span><br/>Creator
+  </h1>
+  <p class="hero-subtitle">El método de IA para dominar el algoritmo<br/>y monetizar la atención</p>
+
+  <!-- Social proof pill -->
+  <div class="stat-pill">
+    <span class="stat-number">+5M</span>
+    <span class="stat-label">personas alcanzadas<br/>en 70 días · verificable</span>
+  </div>
+
+  <!-- CTA group -->
+  <div class="hero-cta-group">
+    <a href="https://chipojorge.gumroad.com/l/nlfip" target="_blank" rel="noopener" class="btn-primary">
+      Obtener el paquete — $12 USD
+    </a>
+    <a href="#que-es" class="btn-ghost">Ver qué incluye</a>
+    <p class="price-note">Acceso inmediato · Dos archivos · Un solo pago</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PROOF NUMBERS
+═══════════════════════════════════════════ -->
+<div style="background:var(--black2); padding: 0 1.5rem;">
+  <div style="max-width:720px; margin:0 auto;" class="fade-in">
+    <div class="proof-grid">
+      <div class="proof-cell">
+        <span class="proof-number">+5M</span>
+        <span class="proof-label">Personas alcanzadas</span>
+      </div>
+      <div class="proof-cell">
+        <span class="proof-number">70</span>
+        <span class="proof-label">Días de trabajo</span>
+      </div>
+      <div class="proof-cell">
+        <span class="proof-number">0</span>
+        <span class="proof-label">Pesos en ads</span>
+      </div>
+      <div class="proof-cell">
+        <span class="proof-number">$0</span>
+        <span class="proof-label">Cara en cámara</span>
+      </div>
+    </div>
+    <p style="font-size:.78rem; color:var(--muted); text-align:center; padding: 1rem 0 2rem; letter-spacing:.05em;">
+      Resultados reales · Páginas verificables · Sin edición de rendimiento
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     EL PROBLEMA REAL
+═══════════════════════════════════════════ -->
+<section class="fade-in">
+  <span class="section-eyebrow">El diagnóstico</span>
+  <h2 class="section-title">La mayoría crea contenido<br/>para <span>sobrevivir</span>.<br/>No para dominar.</h2>
+
+  <p class="body-text">
+    Publican todos los días. Revisan las métricas cada hora. Cambian de estrategia cada vez que el algoritmo actualiza. Y después de meses de trabajo, no tienen nada que les pertenezca del todo.
+  </p>
+  <p class="body-text">
+    El problema no es la herramienta. No es el nicho. No es el formato. Es que nunca decidieron quién manda — ellos o el sistema.
+  </p>
+
+  <div class="promise-block">
+    <p>
+      "El creador que no se conoce trabaja para el algoritmo de otro. La soberanía no es un resultado que se alcanza cuando las métricas llegan a cierto número. Es una decisión que se toma hoy, con lo que tienes, desde donde estás."
+    </p>
+  </div>
+
+  <p class="body-text">
+    Este paquete no existe para motivarte. Existe para darte infraestructura. Y la infraestructura, a diferencia de la motivación, no se agota cuando baja el ánimo.
+  </p>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     QUÉ INCLUYE
+═══════════════════════════════════════════ -->
+<section id="que-es" class="fade-in" style="border-top:1px solid var(--border);">
+  <span class="section-eyebrow">El paquete</span>
+  <h2 class="section-title">Dos productos.<br/>Un <span>sistema</span> completo.</h2>
+
+  <div class="product-cards">
+    <div class="product-card">
+      <span class="product-card-label">Producto 01</span>
+      <div class="product-card-title">The Sovereign Creator</div>
+      <p>
+        El método completo en 9 capítulos organizados en tres pilares: Soberanía Mental, Alta Performance y Creación con IA. Filosofía estoica aplicada a la creación de contenido real. No es teoría — es el sistema exacto detrás de los resultados.
+      </p>
+    </div>
+    <div class="product-card">
+      <span class="product-card-label">Producto 02</span>
+      <div class="product-card-title">Sovereign Prompts</div>
+      <p>
+        30 prompts de precisión para Claude organizados en 5 categorías: identidad, producción, análisis, monetización y decisiones estratégicas. Los mismos prompts que uso para producir contenido, analizar métricas y tomar decisiones de negocio.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LOS TRES PILARES
+═══════════════════════════════════════════ -->
+<section class="fade-in" style="border-top:1px solid var(--border);">
+  <span class="section-eyebrow">La estructura</span>
+  <h2 class="section-title">Tres pilares.<br/>Un <span>método</span>.</h2>
+
+  <ul class="pillar-list">
+    <li class="pillar-item">
+      <span class="pillar-num">I</span>
+      <div class="pillar-content">
+        <strong>Soberanía Mental</strong>
+        <span>Tu tesis central. El Filtro de Aquiles — tres preguntas que determinan en segundos si una decisión fortalece o erosiona tu posición. El sistema que construyes antes de publicar un solo video.</span>
+      </div>
+    </li>
+    <li class="pillar-item">
+      <span class="pillar-num">II</span>
+      <div class="pillar-content">
+        <strong>Alta Performance</strong>
+        <span>La máquina de contenido. El Calendario Soberano. El criterio editorial que decide qué sale y qué no. Un sistema que funciona en tus peores semanas, no solo en las buenas.</span>
+      </div>
+    </li>
+    <li class="pillar-item">
+      <span class="pillar-num">III</span>
+      <div class="pillar-content">
+        <strong>Creación con IA</strong>
+        <span>Flujos de trabajo concretos con Claude. Cómo analizar tus métricas con IA para encontrar patrones que a simple vista no verías. El modelo de monetización sin urgencia fabricada.</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PARA QUIÉN ES
+═══════════════════════════════════════════ -->
+<section class="fade-in" style="border-top:1px solid var(--border);">
+  <span class="section-eyebrow">El filtro</span>
+  <h2 class="section-title">Para quién es<br/>y para quién <span>no</span>.</h2>
+
+  <div class="for-grid">
+    <div class="for-cell">
+      <span class="for-cell-label">Es para ti si</span>
+      <ul>
+        <li>Ya entendiste que publicar más no es la solución</li>
+        <li>Quieres un sistema que no dependa de tu estado de ánimo</li>
+        <li>Estás dispuesto a tomar posición aunque incomode</li>
+        <li>Quieres que la IA amplifique tu criterio, no lo reemplace</li>
+        <li>Buscas construir algo que te pertenezca completamente</li>
+      </ul>
+    </div>
+    <div class="for-cell">
+      <span class="for-cell-label">No es para ti si</span>
+      <ul>
+        <li>Buscas un hack para hacerte viral de la noche a la mañana</li>
+        <li>Quieres motivación, no infraestructura</li>
+        <li>No estás dispuesto a definir una posición propia</li>
+        <li>Esperas resultados sin ejecutar los ejercicios</li>
+        <li>Prefieres seguir esperando el momento perfecto</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LO QUE VAS A CONSTRUIR
+═══════════════════════════════════════════ -->
+<section class="fade-in" style="border-top:1px solid var(--border);">
+  <span class="section-eyebrow">El resultado</span>
+  <h2 class="section-title">Al terminar<br/>vas a tener <span>esto</span>.</h2>
+
+  <ul class="pillar-list">
+    <li class="pillar-item">
+      <span class="pillar-num">01</span>
+      <div class="pillar-content">
+        <strong>Tu tesis central</strong>
+        <span>La idea que te define con suficiente claridad como para que ningún cambio de algoritmo pueda diluirla.</span>
+      </div>
+    </li>
+    <li class="pillar-item">
+      <span class="pillar-num">02</span>
+      <div class="pillar-content">
+        <strong>El Filtro de Aquiles</strong>
+        <span>Tres preguntas que eliminan la ambigüedad de cualquier decisión importante en segundos.</span>
+      </div>
+    </li>
+    <li class="pillar-item">
+      <span class="pillar-num">03</span>
+      <div class="pillar-content">
+        <strong>Tu máquina de contenido</strong>
+        <span>Un sistema de producción que no depende de tu inspiración del día ni de tu estado de ánimo del mes.</span>
+      </div>
+    </li>
+    <li class="pillar-item">
+      <span class="pillar-num">04</span>
+      <div class="pillar-content">
+        <strong>Tu flujo con IA</strong>
+        <span>El proceso exacto para comprimir el tiempo entre la idea y el contenido terminado sin perder tu voz.</span>
+      </div>
+    </li>
+    <li class="pillar-item">
+      <span class="pillar-num">05</span>
+      <div class="pillar-content">
+        <strong>Tu sistema de monetización</strong>
+        <span>El marco para convertir la autoridad que construyes en ingresos reales. Sin manipulación. Sin disculparte por cobrar.</span>
+      </div>
+    </li>
+    <li class="pillar-item">
+      <span class="pillar-num">06</span>
+      <div class="pillar-content">
+        <strong>30 prompts de precisión</strong>
+        <span>El arsenal completo para que Claude trabaje como extensión de tu criterio, no como sustituto de él.</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA FINAL
+═══════════════════════════════════════════ -->
+<div class="cta-section fade-in">
+  <svg class="ornament" viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:1.5rem;">
+    <path d="M10 20 Q20 5 30 20 Q40 35 50 20 Q60 5 70 20 Q80 35 90 20" stroke="#8a6d1f" stroke-width="1" fill="none"/>
+    <circle cx="100" cy="20" r="4" fill="#8a6d1f"/>
+    <path d="M110 20 Q120 5 130 20 Q140 35 150 20 Q160 5 170 20 Q180 35 190 20" stroke="#8a6d1f" stroke-width="1" fill="none"/>
+    <line x1="0" y1="20" x2="93" y2="20" stroke="#c9a84c" stroke-width=".5" opacity=".4"/>
+    <line x1="107" y1="20" x2="200" y2="20" stroke="#c9a84c" stroke-width=".5" opacity=".4"/>
+  </svg>
+
+  <div class="cta-inner">
+    <p style="font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold3); margin-bottom:.8rem;">El paquete completo</p>
+    <h2 style="font-size:clamp(1.4rem,4vw,2rem); font-weight:normal; text-transform:uppercase; letter-spacing:.04em; margin-bottom:.5rem;">
+      The Sovereign Creator<br/>+ Sovereign Prompts
+    </h2>
+
+    <div class="cta-price" style="font-size:3rem; color:var(--gold); letter-spacing:.04em; margin:1.5rem 0 .4rem;">$12</div>
+    <p class="cta-price-label">USD · Pago único · Acceso inmediato</p>
+
+    <ul class="cta-includes">
+      <li>E-book The Sovereign Creator (9 capítulos)</li>
+      <li>Manual Sovereign Prompts (30 prompts para Claude)</li>
+      <li>Formato ePub · Compatible con todos los lectores</li>
+      <li>Acceso inmediato tras el pago</li>
+    </ul>
+
+    <a href="https://chipojorge.gumroad.com/l/nlfip" target="_blank" rel="noopener" class="btn-primary" style="margin-bottom:.9rem;">
+      Obtener el paquete ahora
+    </a>
+    <p class="price-note">Sin suscripciones · Sin sorpresas · Un solo pago de $12 USD</p>
+
+    <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--border);">
+      <p style="font-size:.8rem; color:var(--muted); font-style:italic; line-height:1.7;">
+        "La mayoría crea contenido para ser visto.<br/>
+        El Sovereign Creator crea para ser recordado.<br/>
+        La diferencia no está en la herramienta — está en quién manda."
+      </p>
+      <p style="font-size:.7rem; color:var(--gold3); letter-spacing:.1em; margin-top:.8rem;">
+        — Jorge Adán (PetitPrince) · Hijos de Aquiles
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <p>© 2026 Jorge Adán · PetitPrince · Hijos de Aquiles</p>
+  <p style="margin-top:.4rem;">Propiedad intelectual registrada · Todos los derechos reservados</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     SCROLL FADE-IN
+═══════════════════════════════════════════ -->
+<script>
+(function(){
+  var els = document.querySelectorAll('.fade-in');
+  if (!window.IntersectionObserver) {
+    els.forEach(function(el){ el.classList.add('visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(function(el){ observer.observe(el); });
+})();
+</script>
+
+</body>
+</html>
